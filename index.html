@@ -4,60 +4,384 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chandrahas - Portfolio</title>
+    <title>Chandrahas — AI &amp; Full-Stack Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
-    <div class="cursor"></div>
-    <nav>
-        <div class="logo"><a href="Index.html">Chandrahas</a></div>
-        <div class="links">
-            <a href="works.html">Works</a>
-            <a href="about.html">About</a>
-            <a href="contact.html">Contact</a>
-        </div>
-    </nav>
+    <!-- Minimal Centered Top Nav -->
+    <header class="nav">
+        <a href="#about">ABOUT</a>
+        <a href="#services">SERVICES</a>
+        <a href="#projects">PROJECTS</a>
+        <a href="#contact">CONTACT</a>
+    </header>
 
     <main>
+        <!-- HERO (00:00 - 00:01) -->
         <section class="hero" id="home">
-            <div class="hero-content">
-                <h1 class="fade-up">BUILDING<br>REAL<br>STUFF<br>WITH TECH</h1>
-            </div>
-            <div class="hero-image-container fade-in delay-2">
-                <div class="star">
-                    <img src="Images/star.png" alt="Rotating Badge">
+            <!-- Small floating motioned elements around hero -->
+            <span class="h-float hf-1" aria-hidden="true">AI</span>
+            <span class="h-float hf-2" aria-hidden="true">n8n</span>
+            <span class="h-float hf-3" aria-hidden="true">✦</span>
+            <span class="h-float hf-4" aria-hidden="true">FIGMA</span>
+            <span class="h-orb ho-1" aria-hidden="true"></span>
+            <span class="h-orb ho-2" aria-hidden="true"></span>
+
+            <h1 class="hero-title" id="hero-title" data-text="CHANDRAHAS" aria-label="CHANDRAHAS"><span
+                    id="typed-name"></span><span class="type-caret" aria-hidden="true">|</span></h1>
+
+            <div class="hero-center">
+                <p class="hero-bio">
+                    AN AI &amp; FULL-STACK DEVELOPER<br>
+                    PASSIONATE ABOUT CRAFTING<br>
+                    BOLD &amp; SMART PRODUCTS ⚡
+                </p>
+
+                <div class="hero-avatar">
+                    <img src="Images/hii.png" alt="Chandrahas">
                 </div>
-                <div class="image-wrapper">
-                    <img src="Images/hii.png" alt="Chandrahas" id="profile-img">
+
+                <div class="hero-cta-wrap">
+                    <a href="#contact" class="pill-grad">CONTACT ME →</a>
                 </div>
             </div>
         </section>
 
+        <!-- TECH MARQUEE + VISUAL TILE STRIP (00:02 - 00:03) -->
+        <section class="showcase" aria-label="Skills and visual showcase">
+            <div class="marquee logo-marquee">
+                <div class="marquee-track">
+                    <span>PYTHON</span><span>JAVASCRIPT</span><span>TAILWIND</span><span>n8n</span>
+                    <span>AGENTIC AI</span><span>FIREBASE</span><span>DOCKER</span><span>FIGMA</span><span>VERCEL</span>
+                    <span>PYTHON</span><span>JAVASCRIPT</span><span>TAILWIND</span><span>n8n</span>
+                    <span>AGENTIC AI</span><span>FIREBASE</span><span>DOCKER</span><span>FIGMA</span><span>VERCEL</span>
+                </div>
+            </div>
+
+            <div class="marquee tile-marquee" id="scroll-strip">
+                <div class="tile-track" id="tile-track">
+                    <img src="Images/scrap-art.jpg" alt="Abstract AI art">
+                    <img src="Images/proj-fileley.jpg" alt="Fileley preview">
+                    <img src="Images/proj-reuseme.jpg" alt="ReuseMe preview">
+                    <img src="Images/proj-orderley.jpg" alt="Orderley preview">
+                    <img src="Images/scrap-mac.jpg" alt="Classic Mac hello">
+                    <img src="Images/scrap-art.jpg" alt="Abstract AI art">
+                    <img src="Images/proj-fileley.jpg" alt="Fileley preview">
+                    <img src="Images/proj-reuseme.jpg" alt="ReuseMe preview">
+                    <img src="Images/proj-orderley.jpg" alt="Orderley preview">
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT ME (00:04 - 00:06) -->
         <section class="about" id="about">
-            <p class="word-anim-text">I am a self-driven developer focused on AI and full-stack development. Over the
-                past
-                year, I've explored machine learning and agentic AI in depth. I build projects that integrate
-                intelligent systems into web applications.</p>
-            <a href="works.html" class="btn fade-up delay-1"
-                style="display: inline-block; text-decoration: none; margin-top: 2rem;">Explore My Works -></a>
+            <!-- Individual free-floating 3D shapes (independent parallax & scroll speeds) -->
+            <svg class="deco d-tl" data-speed="34" data-scroll="0.18" viewBox="0 0 180 180" aria-hidden="true">
+                <defs>
+                    <radialGradient id="g-silver" cx="35%" cy="30%" r="70%">
+                        <stop offset="0%" stop-color="#ffffff" />
+                        <stop offset="50%" stop-color="#a1a1aa" />
+                        <stop offset="100%" stop-color="#27272a" />
+                    </radialGradient>
+                </defs>
+                <path fill="url(#g-silver)"
+                    d="M90 12c14 0 16 40 28 46s44-22 52-10-18 38-14 50 38 22 30 36-40 2-48 14 14 40 0 46-32-24-48-24-34 30-48 24 8-34 0-46-40 0-48-14 26-24 30-36-22-38-14-50 40 16 52 10S76 12 90 12z"
+                    transform="translate(0 -10) scale(0.95)" />
+            </svg>
+
+            <svg class="deco d-tr" data-speed="-40" data-scroll="-0.22" viewBox="0 0 180 180" aria-hidden="true">
+                <defs>
+                    <linearGradient id="g-cube1" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#a5b4fc" />
+                        <stop offset="100%" stop-color="#6366f1" />
+                    </linearGradient>
+                    <linearGradient id="g-cube2" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#4f46e5" />
+                        <stop offset="100%" stop-color="#1e1b4b" />
+                    </linearGradient>
+                    <linearGradient id="g-cube3" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#c084fc" />
+                        <stop offset="100%" stop-color="#7c3aed" />
+                    </linearGradient>
+                </defs>
+                <g transform="rotate(-14 90 90)">
+                    <polygon points="90,18 156,52 90,86 24,52" fill="url(#g-cube1)" />
+                    <polygon points="24,52 90,86 90,162 24,126" fill="url(#g-cube2)" />
+                    <polygon points="156,52 90,86 90,162 156,126" fill="url(#g-cube3)" />
+                </g>
+            </svg>
+
+            <svg class="deco d-bl" data-speed="28" data-scroll="-0.14" viewBox="0 0 180 180" aria-hidden="true">
+                <defs>
+                    <radialGradient id="g-heart" cx="35%" cy="28%" r="72%">
+                        <stop offset="0%" stop-color="#fda4af" />
+                        <stop offset="35%" stop-color="#ef4444" />
+                        <stop offset="100%" stop-color="#7f1d1d" />
+                    </radialGradient>
+                </defs>
+                <path fill="url(#g-heart)"
+                    d="M90 156C40 120 18 92 18 62 18 39 36 22 57 22c14 0 26 8 33 19 7-11 19-19 33-19 21 0 39 17 39 40 0 30-22 58-72 94z"
+                    transform="rotate(-12 90 90)" />
+            </svg>
+
+            <svg class="deco d-br" data-speed="-32" data-scroll="0.26" viewBox="0 0 180 180" aria-hidden="true">
+                <defs>
+                    <radialGradient id="g-petal" cx="35%" cy="30%" r="70%">
+                        <stop offset="0%" stop-color="#f5d0fe" />
+                        <stop offset="48%" stop-color="#a855f7" />
+                        <stop offset="100%" stop-color="#4c1d95" />
+                    </radialGradient>
+                    <radialGradient id="g-core" cx="38%" cy="32%" r="70%">
+                        <stop offset="0%" stop-color="#fef08a" />
+                        <stop offset="100%" stop-color="#ea580c" />
+                    </radialGradient>
+                </defs>
+                <g transform="translate(90 90)">
+                    <circle cx="0" cy="-42" r="32" fill="url(#g-petal)" />
+                    <circle cx="40" cy="-13" r="32" fill="url(#g-petal)" />
+                    <circle cx="25" cy="34" r="32" fill="url(#g-petal)" />
+                    <circle cx="-25" cy="34" r="32" fill="url(#g-petal)" />
+                    <circle cx="-40" cy="-13" r="32" fill="url(#g-petal)" />
+                    <circle cx="0" cy="0" r="22" fill="url(#g-core)" />
+                </g>
+            </svg>
+
+            <h2 class="big-title stroke-fill">ABOUT ME</h2>
+            <p class="about-copy">
+                Self-driven developer focused on AI and full-stack development.<br>
+                I specialize in machine learning, agentic workflows, and web apps.<br>
+                I love collaborating on ambitious ideas that want to stand out<br>
+                and solve real problems cleanly.<br>
+                Let's create something amazing together!
+            </p>
+            <a href="#contact" class="pill-grad">CONTACT ME</a>
+        </section>
+
+        <!-- SERVICES — Light Rounded Sheet (00:07 - 00:09) -->
+        <section class="services light-sheet" id="services">
+            <div class="wrap">
+                <h2 class="big-title dark-title">SERVICES</h2>
+
+                <div class="service-list">
+                    <div class="service-row">
+                        <span class="srv-num">01</span>
+                        <h3>AI ENGINEERING</h3>
+                        <p>Building machine learning integrations and intelligent web features tailored to real-world
+                            products and users.</p>
+                        <span class="srv-arrow" aria-hidden="true">↗</span>
+                    </div>
+                    <div class="service-row">
+                        <span class="srv-num">02</span>
+                        <h3>AGENTIC WORKFLOWS</h3>
+                        <p>Designing autonomous AI agents and n8n automations that connect APIs and streamline
+                            repetitive work effortlessly.</p>
+                        <span class="srv-arrow" aria-hidden="true">↗</span>
+                    </div>
+                    <div class="service-row">
+                        <span class="srv-num">03</span>
+                        <h3>FULL-STACK WEB DEV</h3>
+                        <p>Shipping fast, responsive applications with JavaScript, Tailwind CSS, Python, Firebase,
+                            Docker, and Vercel.</p>
+                        <span class="srv-arrow" aria-hidden="true">↗</span>
+                    </div>
+                    <div class="service-row">
+                        <span class="srv-num">04</span>
+                        <h3>UI &amp; DESIGNING</h3>
+                        <p>Crafting clean, tactile interfaces and prototypes in Figma with clear hierarchy and memorable
+                            visual identity.</p>
+                        <span class="srv-arrow" aria-hidden="true">↗</span>
+                    </div>
+                    <div class="service-row">
+                        <span class="srv-num">05</span>
+                        <h3>CONTENT &amp; CREATIVE</h3>
+                        <p>Blending tech with arts and storytelling to create engaging product demos, visuals, and
+                            creative content.</p>
+                        <span class="srv-arrow" aria-hidden="true">↗</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS — Sticky Stacking Dark Cards (00:10 - 00:14) -->
+        <section class="projects dark-sheet" id="projects">
+            <div class="wrap">
+                <h2 class="big-title solid-white-title">PROJECTS</h2>
+
+                <div class="stack">
+                    <!-- 01 -->
+                    <article class="proj-card">
+                        <div class="proj-head">
+                            <div class="proj-meta">
+                                <span class="proj-num">01</span>
+                                <div>
+                                    <h3>FILELEY</h3>
+                                    <p>Student Portal · 900+ Users</p>
+                                </div>
+                            </div>
+                            <a href="https://fileley.vercel.app" target="_blank" rel="noopener noreferrer"
+                                class="proj-btn">LIVE PROJECT</a>
+                        </div>
+                        <div class="proj-bento">
+                            <img src="Images/proj-fileley.jpg" alt="Fileley student portal" class="b-main">
+                            <img src="Images/scrap-mac.jpg" alt="Study workspace" class="b-side">
+                            <div class="b-stat c-blue">
+                                <strong>900+</strong>
+                                <span>STUDENTS USING IT</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 02 -->
+                    <article class="proj-card">
+                        <div class="proj-head">
+                            <div class="proj-meta">
+                                <span class="proj-num">02</span>
+                                <div>
+                                    <h3>REUSEME</h3>
+                                    <p>AI Resume Builder &amp; ATS Checker</p>
+                                </div>
+                            </div>
+                            <a href="https://reuseme.netlify.app" target="_blank" rel="noopener noreferrer"
+                                class="proj-btn">LIVE PROJECT</a>
+                        </div>
+                        <div class="proj-bento">
+                            <img src="Images/proj-reuseme.jpg" alt="ReuseMe AI ATS checker" class="b-main">
+                            <img src="Images/scrap-art.jpg" alt="AI design visual" class="b-side">
+                            <div class="b-stat c-yellow">
+                                <strong>1-CLICK</strong>
+                                <span>AI ATS RESUME</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 03 -->
+                    <article class="proj-card">
+                        <div class="proj-head">
+                            <div class="proj-meta">
+                                <span class="proj-num">03</span>
+                                <div>
+                                    <h3>ORDERLEY</h3>
+                                    <p>QR Theatre Ordering + AI Chatbot</p>
+                                </div>
+                            </div>
+                            <a href="https://orderley.vercel.app" target="_blank" rel="noopener noreferrer"
+                                class="proj-btn">LIVE PROJECT</a>
+                        </div>
+                        <div class="proj-bento">
+                            <img src="Images/proj-orderley.jpg" alt="Orderley QR cinema app" class="b-main">
+                            <img src="Images/proj-fileley.jpg" alt="Mobile web showcase" class="b-side">
+                            <div class="b-stat c-pink">
+                                <strong>QR + AI</strong>
+                                <span>IN-SEAT ORDERING</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- HIGHLIGHTS GRID (00:14 - 00:16) -->
+        <section class="highlights" id="highlights">
+            <span class="mini-spark ms-1" aria-hidden="true">✦</span>
+            <span class="mini-spark ms-2" aria-hidden="true">●</span>
+            <div class="wrap">
+                <h2 class="hl-title">What Drives<br>Every Build ⚡</h2>
+
+                <div class="hl-grid">
+                    <div class="hl-card">
+                        <p>"Shipped Fileley to make exam prep simple — organically reached 900+ active students."</p>
+                        <span class="hl-tag">FILELEY · LIVE</span>
+                    </div>
+                    <div class="hl-card">
+                        <p>"Combined one-click resume generation with an AI-powered ATS checker to save hours of edits."
+                        </p>
+                        <span class="hl-tag">REUSEME · AI</span>
+                    </div>
+                    <div class="hl-card">
+                        <p>"Built an AI chatbot right inside QR cinema food ordering so moviegoers skip the queue."</p>
+                        <span class="hl-tag">ORDERLEY · QR</span>
+                    </div>
+                    <div class="hl-card">
+                        <p>"Obsessed with connecting LLMs, n8n workflows, and APIs so software works autonomously."</p>
+                        <span class="hl-tag">AGENTIC WORKFLOWS</span>
+                    </div>
+                    <div class="hl-card">
+                        <p>"HTML, CSS, JS, Tailwind CSS, Python, C, Firebase, Docker, Git, Vercel &amp; Figma."</p>
+                        <span class="hl-tag">FULL-STACK TOOLKIT</span>
+                    </div>
+                    <div class="hl-card">
+                        <p>"Off-screen: creating content, sketching ideas, and exploring visual arts for fresh taste."
+                        </p>
+                        <span class="hl-tag">DESIGN &amp; ARTS</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LET'S GET IN TOUCH — Light Rounded Sheet (00:17 - 00:18) -->
+        <section class="contact light-sheet" id="contact">
+            <span class="mini-spark ms-dark" aria-hidden="true">✦</span>
+            <div class="wrap contact-grid">
+                <div class="contact-left">
+                    <h2>LET'S<br>GET IN<br>TOUCH</h2>
+                    <a href="mailto:kch143602@gmail.com" class="contact-email">kch143602@gmail.com</a>
+                </div>
+
+                <form class="contact-form" id="contact-form" novalidate>
+                    <div class="form-pair">
+                        <input type="text" id="cf-name" placeholder="Full Name" required aria-label="Full Name">
+                        <input type="email" id="cf-email" placeholder="Email" required aria-label="Email">
+                    </div>
+                    <textarea id="cf-message" rows="2" placeholder="Message" required aria-label="Message"></textarea>
+                    <button type="submit" class="send-btn">SEND</button>
+                    <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
+                </form>
+            </div>
         </section>
     </main>
 
-    <footer class="global-footer fade-up delay-2">
-        <div class="footer-left">
-            <div class="footer-image">
-                <img src="Images/hii.png" alt="">
+    <!-- FOOTER WITH BOLD COLORFUL GEOMETRIC BAR (00:19) -->
+    <footer class="footer dark-sheet">
+        <div class="wrap">
+            <div class="footer-top">
+                <h2 class="footer-name">CHANDRAHAS<br>KOTHURTHI</h2>
+
+                <div class="footer-cols">
+                    <div>
+                        <h4>SOCIAL</h4>
+                        <a href="https://github.com/Chandrahas-coder" target="_blank"
+                            rel="noopener noreferrer">GitHub</a>
+                        <a href="https://www.linkedin.com/in/chandrahas-kothurthi-8298b4387" target="_blank"
+                            rel="noopener noreferrer">LinkedIn</a>
+                        <a href="https://www.instagram.com/_chandrahas_0?igsh=cng5bpkOWx1Y2tz" target="_blank"
+                            rel="noopener noreferrer">Instagram</a>
+                    </div>
+                    <div>
+                        <h4>CONTACT</h4>
+                        <a href="mailto:kch143602@gmail.com">kch143602@gmail.com</a>
+                        <a href="#projects">View Projects</a>
+                    </div>
+                </div>
             </div>
-            <h2>Let's<br>Build</h2>
-        </div>
-        <div class="footer-right">
-            <a href="contact.html" class="btn footer-btn">Get in Touch</a>
-            <div class="footer-links">
-                <a href="https://github.com/Chandrahas-coder" target="_blank">Github</a>
-                <a href="https://www.linkedin.com/in/chandrahas-kothurthi-8298b4387" target="_blank">linkedin</a>
-                <a href="https://www.instagram.com/_chandrahas_0?igsh=cng5bpkOWx1Y2tz" target="_blank">Instagram</a>
+
+            <!-- Geometric Colorful Name Bar matching 00:19 -->
+            <div class="geo-bar" aria-hidden="true">
+                <span class="g g-blue g-round">C</span>
+                <span class="g g-purple">H</span>
+                <span class="g g-yellow g-pill">A</span>
+                <span class="g g-orange">N</span>
+                <span class="g g-blue g-circle">D</span>
+                <span class="g g-pink">R</span>
+                <span class="g g-green g-round">A</span>
+                <span class="g g-purple">H</span>
+                <span class="g g-yellow">A</span>
+                <span class="g g-coral g-circle">S</span>
             </div>
         </div>
     </footer>
