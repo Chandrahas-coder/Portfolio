@@ -44,7 +44,7 @@
                 </p>
 
                 <div class="hero-avatar">
-                    <img src="Images/hii.png" alt="Chandrahas">
+                    <img src="Images/new.png" alt="Chandrahas">
                 </div>
 
                 <div class="hero-cta-wrap">
@@ -208,80 +208,162 @@
             </div>
         </section>
 
-        <!-- PROJECTS — Sticky Stacking Dark Cards (00:10 - 00:14) -->
-        <section class="projects dark-sheet" id="projects">
-            <div class="wrap">
-                <h2 class="big-title solid-white-title">PROJECTS</h2>
+        <!-- PROJECTS — 3D Cinematic MacBook Pro Showcase -->
+        <section class="projects dark-sheet mbp-section" id="projects">
+            <div class="mbp-ambient" aria-hidden="true"></div>
+            <div class="wrap mbp-wrap">
+                <div class="mbp-heading">
+                    <h2 class="big-title solid-white-title mbp-title">PROJECTS</h2>
+                    <p class="mbp-subtitle">Browse and interact with my real deployed websites directly inside the
+                        3D MacBook Pro. Switch browser tabs above to jump between live projects.</p>
+                </div>
 
-                <div class="stack">
-                    <!-- 01 -->
-                    <article class="proj-card">
-                        <div class="proj-head">
-                            <div class="proj-meta">
-                                <span class="proj-num">01</span>
-                                <div>
-                                    <h3>FILELEY</h3>
-                                    <p>Student Portal · 900+ Users</p>
+                <!-- 3D MacBook Pro Scene -->
+                <div class="mbp-stage" id="mbp-stage">
+                    <div class="mbp-rig" id="mbp-rig">
+                        <!-- Display Lid -->
+                        <div class="mbp-lid">
+                            <div class="mbp-bezel">
+                                <!-- Glossy diagonal glass reflection -->
+                                <div class="mbp-glass-glare" aria-hidden="true"></div>
+
+                                <!-- Iconic MacBook Pro Notch -->
+                                <div class="mbp-notch" aria-hidden="true">
+                                    <span class="mbp-cam"></span>
+                                    <span class="mbp-cam-led"></span>
+                                </div>
+
+                                <!-- Live Display -->
+                                <div class="mbp-screen">
+                                    <!-- Slim macOS Menu Bar flanking notch -->
+                                    <div class="mbp-menubar" aria-hidden="true">
+                                        <div class="mb-left">
+                                            <span class="mb-apple"></span>
+                                            <strong id="mb-active-app">Safari</strong>
+                                        </div>
+                                        <div class="mb-right">
+                                            <span id="mb-clock">10:16 AM</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Browser Window Chrome -->
+                                    <div class="mbp-browser">
+                                        <div class="mbp-tabbar">
+                                            <div class="mbp-traffic" aria-hidden="true">
+                                                <span></span><span></span><span></span>
+                                            </div>
+                                            <div class="mbp-tabs" role="tablist" aria-label="Project demos">
+                                                <button type="button" class="mbp-tab active" role="tab"
+                                                    aria-selected="true" aria-controls="demo-panel" data-proj="fileley">
+                                                    <span class="tab-dot td-blue"></span>
+                                                    <span>Fileley</span>
+                                                </button>
+                                                <button type="button" class="mbp-tab" role="tab" aria-selected="false"
+                                                    aria-controls="demo-panel" data-proj="handcrick">
+                                                    <span class="tab-dot td-green"></span>
+                                                    <span>Handcrick</span>
+                                                </button>
+                                                <button type="button" class="mbp-tab" role="tab" aria-selected="false"
+                                                    aria-controls="demo-panel" data-proj="tymtabler">
+                                                    <span class="tab-dot td-purple"></span>
+                                                    <span>TymTabler</span>
+                                                </button>
+                                                <button type="button" class="mbp-tab" role="tab" aria-selected="false"
+                                                    aria-controls="demo-panel" data-proj="orderley">
+                                                    <span class="tab-dot td-amber"></span>
+                                                    <span>OrderLey</span>
+                                                </button>
+                                                <button type="button" class="mbp-tab" role="tab" aria-selected="false"
+                                                    aria-controls="demo-panel" data-proj="snapevaluator">
+                                                    <span class="tab-dot td-pink"></span>
+                                                    <span>SnapEvaluator</span>
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        <!-- Address / Link Bar -->
+                                        <div class="mbp-toolbar">
+                                            <div class="mbp-nav-arrows">
+                                                <button type="button" class="mbp-reload-btn" id="mbp-reload"
+                                                    title="Reload current site"
+                                                    aria-label="Reload current site">↻</button>
+                                            </div>
+                                            <div class="mbp-urlbar">
+                                                <span class="url-lock" aria-hidden="true">🔒</span>
+                                                <span class="url-text" id="mbp-url">https://fileley.vercel.app</span>
+                                            </div>
+                                            <div class="mbp-ext-actions">
+                                                <a href="https://github.com/Chandrahas-coder/fileley" target="_blank"
+                                                    rel="noopener noreferrer" class="mbp-action-btn"
+                                                    id="mbp-github-link">GitHub ↗</a>
+                                                <a href="https://fileley.vercel.app" target="_blank"
+                                                    rel="noopener noreferrer" class="mbp-action-btn primary"
+                                                    id="mbp-live-link">Open Live ↗</a>
+                                            </div>
+                                        </div>
+
+                                        <!-- Live Embedded Website Viewport -->
+                                        <div class="mbp-viewport mbp-iframe-viewport" id="demo-panel" role="tabpanel">
+                                            <div class="mbp-loader" id="mbp-loader" aria-live="polite">
+                                                <span class="mbp-spinner" aria-hidden="true"></span>
+                                                <span id="mbp-loader-text">Loading live site…</span>
+                                            </div>
+                                            <div class="mbp-frames" id="mbp-frames"></div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
-                            <a href="https://fileley.vercel.app" target="_blank" rel="noopener noreferrer"
-                                class="proj-btn">LIVE PROJECT</a>
                         </div>
-                        <div class="proj-bento">
-                            <img src="Images/proj-fileley.jpg" alt="Fileley student portal" class="b-main">
-                            <img src="Images/scrap-mac.jpg" alt="Study workspace" class="b-side">
-                            <div class="b-stat c-blue">
-                                <strong>900+</strong>
-                                <span>STUDENTS USING IT</span>
-                            </div>
-                        </div>
-                    </article>
 
-                    <!-- 02 -->
-                    <article class="proj-card">
-                        <div class="proj-head">
-                            <div class="proj-meta">
-                                <span class="proj-num">02</span>
-                                <div>
-                                    <h3>REUSEME</h3>
-                                    <p>AI Resume Builder &amp; ATS Checker</p>
+                        <!-- Hinge -->
+                        <div class="mbp-hinge" aria-hidden="true"></div>
+
+                        <!-- 3D Metallic Aluminum Base & Keyboard Deck -->
+                        <div class="mbp-base" aria-hidden="true">
+                            <div class="mbp-deck-wrap">
+                                <div class="mbp-deck">
+                                    <div class="mbp-speaker left"></div>
+                                    <div class="mbp-kb" id="mbp-kb"></div>
+                                    <div class="mbp-speaker right"></div>
+                                    <div class="mbp-trackpad"></div>
                                 </div>
                             </div>
-                            <a href="https://reuseme.netlify.app" target="_blank" rel="noopener noreferrer"
-                                class="proj-btn">LIVE PROJECT</a>
-                        </div>
-                        <div class="proj-bento">
-                            <img src="Images/proj-reuseme.jpg" alt="ReuseMe AI ATS checker" class="b-main">
-                            <img src="Images/scrap-art.jpg" alt="AI design visual" class="b-side">
-                            <div class="b-stat c-yellow">
-                                <strong>1-CLICK</strong>
-                                <span>AI ATS RESUME</span>
+                            <div class="mbp-front-edge">
+                                <div class="mbp-notch-lip"></div>
                             </div>
                         </div>
-                    </article>
 
-                    <!-- 03 -->
-                    <article class="proj-card">
-                        <div class="proj-head">
-                            <div class="proj-meta">
-                                <span class="proj-num">03</span>
-                                <div>
-                                    <h3>ORDERLEY</h3>
-                                    <p>QR Theatre Ordering + AI Chatbot</p>
-                                </div>
-                            </div>
-                            <a href="https://orderley.vercel.app" target="_blank" rel="noopener noreferrer"
-                                class="proj-btn">LIVE PROJECT</a>
+                        <!-- Realistic Studio Floor Reflection & Shadow -->
+                        <div class="mbp-shadow" aria-hidden="true"></div>
+                        <div class="mbp-floor-reflect" aria-hidden="true"></div>
+                    </div>
+                </div>
+
+                <!-- Compact Project Meta Strip below the MacBook (preserves all links on every screen) -->
+                <div class="mbp-project-meta" id="mbp-meta-bar">
+                    <div class="meta-info">
+                        <span class="meta-badge" id="meta-badge">01 / 05</span>
+                        <div>
+                            <h3 id="meta-title">Fileley — Student Portal</h3>
+                            <p id="meta-desc">Built by Team HACK for students to search and download question banks,
+                                model papers, lab manuals, syllabi, and PYQs in one free portal (900+ users).</p>
                         </div>
-                        <div class="proj-bento">
-                            <img src="Images/proj-orderley.jpg" alt="Orderley QR cinema app" class="b-main">
-                            <img src="Images/proj-fileley.jpg" alt="Mobile web showcase" class="b-side">
-                            <div class="b-stat c-pink">
-                                <strong>QR + AI</strong>
-                                <span>IN-SEAT ORDERING</span>
-                            </div>
-                        </div>
-                    </article>
+                    </div>
+                    <div class="meta-links">
+                        <a href="https://github.com/Chandrahas-coder/fileley" target="_blank" rel="noopener noreferrer"
+                            class="proj-btn" id="meta-github">GITHUB ↗</a>
+                        <a href="https://fileley.vercel.app" target="_blank" rel="noopener noreferrer"
+                            class="proj-btn meta-live" id="meta-live">LIVE SITE ↗</a>
+                    </div>
+                </div>
+
+                <!-- Quick Index Cards for All 5 Projects -->
+                <div class="mbp-index-strip" aria-label="Quick switch projects">
+                    <button type="button" class="idx-pill active" data-proj="fileley">01 Fileley</button>
+                    <button type="button" class="idx-pill" data-proj="handcrick">02 Handcrick</button>
+                    <button type="button" class="idx-pill" data-proj="tymtabler">03 TymTabler</button>
+                    <button type="button" class="idx-pill" data-proj="orderley">04 OrderLey</button>
+                    <button type="button" class="idx-pill" data-proj="snapevaluator">05 SnapEvaluator</button>
                 </div>
             </div>
         </section>
