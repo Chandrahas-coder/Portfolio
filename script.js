@@ -260,17 +260,19 @@ function splitWords(el) {
 
 const aboutTitle = document.querySelector('.stroke-fill');
 const splitTargets = document.querySelectorAll(
-    '.services .big-title, .mbp-title, .hl-title, .contact-left h2, .footer-name'
+    '.skills .big-title, .mbp-title, .hl-title, .contact-left h2, .footer-name'
 );
 splitTargets.forEach(splitWords);
 
 const revealItems = document.querySelectorAll(
-    '.about-copy, .about .pill-grad, .mbp-subtitle, .mbp-project-meta, .service-row, .hl-card, .contact-email, .contact-form, .footer-cols'
+    '.about-copy, .about .pill-grad, .skills-subtitle, .skill-tablet, .mbp-subtitle, .mbp-project-meta, .hl-card, .contact-email, .contact-form, .footer-cols'
 );
 revealItems.forEach((el, i) => {
     el.classList.add('reveal');
-    if (el.classList.contains('hl-card') || el.classList.contains('service-row')) {
+    if (el.classList.contains('hl-card')) {
         el.style.transitionDelay = `${(i % 6) * 65}ms`;
+    } else if (el.classList.contains('skill-tablet')) {
+        el.style.transitionDelay = `${(i % 7) * 45}ms`;
     }
 });
 
@@ -292,7 +294,7 @@ revealItems.forEach((el) => io.observe(el));
 
 // Scroll-driven motion: tile strip + individual About shapes + active nav
 const navLinks = document.querySelectorAll('.nav a');
-const sections = ['about', 'services', 'projects', 'contact'].map((id) => document.getElementById(id)).filter(Boolean);
+const sections = ['about', 'skills', 'projects', 'contact'].map((id) => document.getElementById(id)).filter(Boolean);
 const tileTrack = document.getElementById('tile-track');
 const scrollStrip = document.getElementById('scroll-strip');
 const aboutSec = document.getElementById('about');
@@ -370,3 +372,76 @@ if (form && msg) {
         form.reset();
     });
 }
+
+// ---- Interactive Negative-Filter Circle Cursor (desktop fine pointers) ----
+(() => {
+    const cursor = document.getElementById('fx-cursor');
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!cursor || !finePointer || reduceMotion) return;
+
+    document.documentElement.classList.add('has-fx-cursor');
+
+    let tx = -100;
+    let ty = -100;
+    let cx = -100;
+    let cy = -100;
+    let scale = 1;
+    let targetScale = 1;
+    let visible = false;
+
+    const states = ['is-link', 'is-pill', 'is-media', 'is-heading', 'is-input'];
+    const setState = (next) => {
+        states.forEach((cls) => cursor.classList.toggle(cls, cls === next));
+    };
+
+    document.addEventListener('pointermove', (e) => {
+        tx = e.clientX;
+        ty = e.clientY;
+        if (!visible) {
+            cx = tx;
+            cy = ty;
+            visible = true;
+            cursor.classList.add('is-visible');
+        }
+
+        // Hide over live embedded iframes so native cursor works seamlessly inside sites
+        const inFrame = Boolean(e.target.closest('.mbp-iframe-viewport, iframe'));
+        cursor.classList.toggle('is-hidden-frame', inFrame);
+        if (inFrame) {
+            setState('');
+            return;
+        }
+
+        if (e.target.closest('input, textarea')) {
+            setState('is-input');
+        } else if (e.target.closest('.hero-title, .big-title, .hl-title, .contact-left h2, .footer-name')) {
+            setState('is-heading');
+        } else if (e.target.closest('.hero-avatar, .tile-marquee img')) {
+            setState('is-media');
+        } else if (e.target.closest('.skill-tablet, .hl-card, .g')) {
+            setState('is-pill');
+        } else if (e.target.closest('a, button, .mbp-tab, .idx-pill')) {
+            setState('is-link');
+        } else {
+            setState('');
+        }
+    }, { passive: true });
+
+    document.addEventListener('pointerdown', () => { targetScale = 0.78; });
+    document.addEventListener('pointerup', () => { targetScale = 1; });
+
+    document.addEventListener('pointerleave', () => {
+        visible = false;
+        cursor.classList.remove('is-visible');
+    });
+
+    const renderCursor = () => {
+        cx += (tx - cx) * 0.22;
+        cy += (ty - cy) * 0.22;
+        scale += (targetScale - scale) * 0.25;
+        cursor.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0) translate(-50%, -50%) scale(${scale.toFixed(3)})`;
+        requestAnimationFrame(renderCursor);
+    };
+    requestAnimationFrame(renderCursor);
+})();
